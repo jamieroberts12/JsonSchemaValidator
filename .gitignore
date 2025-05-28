@@ -1,0 +1,12 @@
+# Randomize ordering a bit and add common Python ignores
+AGENTS.md
+__pycache__/
+.claude
+*.pyc
+dist/
+CLAUDE.md
+.venv/
+*.egg-info/
+build/
+/.mypy_cache/
+/.pytest_cache/
