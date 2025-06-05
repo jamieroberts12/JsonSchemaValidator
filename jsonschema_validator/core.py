@@ -60,6 +60,14 @@ def validate(instance: Any, schema: Dict[str, Any], path: str = "") -> List[Vali
                 subpath = f"{path}/{key}" if path else key
                 errors.extend(validate(instance[key], subschema, subpath))
 
+        # AdditionalProperties: if explicitly false, flag unknown keys
+        if schema.get("additionalProperties") is False:
+            known = set(props.keys())
+            for k in instance.keys():
+                if k not in known:
+                    kpath = f"{path}/{k}" if path else k
+                    errors.append(ValidationError(kpath, "additional property not allowed"))
+
     if schema.get("type") == "array":
         if not isinstance(instance, list):
             errors.append(ValidationError(path, "expected array"))
@@ -71,4 +79,3 @@ def validate(instance: Any, schema: Dict[str, Any], path: str = "") -> List[Vali
                 errors.extend(validate(item, items, subpath))
 
     return errors
-
