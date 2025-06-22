@@ -14,5 +14,12 @@ Roadmap:
 - [ ] Format/enum/minLength, etc.
 - [ ] Error messages with JSON pointer paths
 
-License: MIT
+Usage:
+- CLI: `jsv examples/user.schema.json examples/user.ok.json`
+- Python:
+  ```py
+  from jsonschema_validator import validate
+  errors = validate({"id": 1, "name": "A"}, {"type": "object", "required": ["id"], "properties": {"id": {"type": "integer"}}})
+  ```
 
+License: MIT
