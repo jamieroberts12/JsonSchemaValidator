@@ -26,6 +26,9 @@ def _typecheck(instance: Any, expected: str) -> bool:
     # bool is subclass of int; handle integer specially
     if expected == "integer" and isinstance(instance, bool):
         return False
+    # number should not accept bool either
+    if expected == "number" and isinstance(instance, bool):
+        return False
     return isinstance(instance, py)
 
 
