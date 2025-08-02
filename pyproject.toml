@@ -10,3 +10,5 @@ authors = [{name = "Jamie Roberts", email = "avmqwdf817@hotmail.com"}]
 [project.scripts]
 jsv = "jsonschema_validator.cli:main"
 
+[tool.pyright]
+typeCheckingMode = "basic"
